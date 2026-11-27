@@ -44,7 +44,19 @@ async function listFiles(folderId) {
   return all;
 }
 
-    const result = { fotos: {}, videos: {}, debug: { carpetas_en_raiz: rootFolders.map(f => f.name), foto_encontrada: !!fotoFolder, video_encontrado: !!videoFolder } };
+   const MAP_FOTOS = {
+  "Retratos": "Retratos de Exterior",
+  "Retratos en Estudio": "Retratos de Estudio",
+  "Retratos en Exterior": "Retratos de Exterior",
+  "Gubernamental": "Gubernamentales",
+  "Constructoras e Inmobiliarias": "Constructoras e Inmobiliaria",
+  "Productos": "Marcas",
+  "Marcas": "Marcas",
+  "Bodas": "Bodas",
+  "Quinceañera": "Quinceañeras",
+  "Cumpleaños": "Cumpleaños",
+  "Eventos Corporativos": "Eventos Corporativos",
+};
 
     if (fotoFolder) {
       const cats = await listSubfolders(fotoFolder.id);
