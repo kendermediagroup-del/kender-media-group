@@ -22,18 +22,27 @@ export default async function handler(req, res) {
       const d = await r.json();
       return d.files || [];
     }
-    async function listFiles(folderId) {
-      const url = `https://www.googleapis.com/drive/v3/files?q='${folderId}'+in+parents+and+trashed=false&fields=files(id,name,mimeType,thumbnailLink,webViewLink)&pageSize=100&key=${API_KEY}`;
-      const r = await fetch(url);
-      const d = await r.json();
-      return (d.files || []).map(f => ({
+async function listFiles(folderId) {
+  const url = `https://www.googleapis.com/drive/v3/files?q='${folderId}'+in+parents+and+trashed=false&fields=files(id,name,mimeType,thumbnailLink,webViewLink)&pageSize=100&key=${API_KEY}`;
+  const r = await fetch(url);
+  const d = await r.json();
+  let all = [];
+  for (const f of (d.files || [])) {
+    if (f.mimeType === 'application/vnd.google-apps.folder') {
+      const sub = await listFiles(f.id);
+      all = [...all, ...sub];
+    } else {
+      all.push({
         id: f.id, name: f.name, mimeType: f.mimeType,
         type: f.mimeType.startsWith('video/') ? 'video' : 'image',
         directUrl: `https://drive.google.com/uc?export=view&id=${f.id}`,
         previewUrl: `https://drive.google.com/file/d/${f.id}/preview`,
         driveLink: f.webViewLink
-      }));
+      });
     }
+  }
+  return all;
+}
 
     const result = { fotos: {}, videos: {}, debug: { carpetas_en_raiz: rootFolders.map(f => f.name), foto_encontrada: !!fotoFolder, video_encontrado: !!videoFolder } };
 
