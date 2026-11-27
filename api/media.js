@@ -1,4 +1,4 @@
-// api/media.js - Kender Media - Acepta Fotos/Foto y Videos/Video
+// api/media.js - Kender Media - FINAL CORREGIDO
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   if (req.method === 'OPTIONS') return res.status(200).end();
@@ -22,50 +22,49 @@ export default async function handler(req, res) {
       const d = await r.json();
       return d.files || [];
     }
-async function listFiles(folderId) {
-  const url = `https://www.googleapis.com/drive/v3/files?q='${folderId}'+in+parents+and+trashed=false&fields=files(id,name,mimeType,thumbnailLink,webViewLink)&pageSize=100&key=${API_KEY}`;
-  const r = await fetch(url);
-  const d = await r.json();
-  let all = [];
-  for (const f of (d.files || [])) {
-    if (f.mimeType === 'application/vnd.google-apps.folder') {
-      const sub = await listFiles(f.id);
-      all = [...all, ...sub];
-    } else {
-      all.push({
-        id: f.id, name: f.name, mimeType: f.mimeType,
-        type: f.mimeType.startsWith('video/') ? 'video' : 'image',
-        directUrl: `https://drive.google.com/uc?export=view&id=${f.id}`,
-        previewUrl: `https://drive.google.com/file/d/${f.id}/preview`,
-        driveLink: f.webViewLink
-      });
-    }
-  }
-  return all;
-}
 
-   const MAP_FOTOS = {
-  "Retratos": "Retratos de Exterior",
-  "Retratos en Estudio": "Retratos de Estudio",
-  "Retratos en Exterior": "Retratos de Exterior",
-  "Gubernamental": "Gubernamentales",
-  "Constructoras e Inmobiliarias": "Constructoras e Inmobiliaria",
-  "Productos": "Marcas",
-  "Marcas": "Marcas",
-  "Bodas": "Bodas",
-  "Quinceañera": "Quinceañeras",
-  "Cumpleaños": "Cumpleaños",
-  "Eventos Corporativos": "Eventos Corporativos",
-};
+    async function listFiles(folderId) {
+      const url = `https://www.googleapis.com/drive/v3/files?q='${folderId}'+in+parents+and+trashed=false&fields=files(id,name,mimeType,thumbnailLink,webViewLink)&pageSize=100&key=${API_KEY}`;
+      const r = await fetch(url);
+      const d = await r.json();
+      let allFiles = [];
+      for (const f of (d.files || [])) {
+        if (f.mimeType === 'application/vnd.google-apps.folder') {
+          const subFiles = await listFiles(f.id);
+          allFiles = [...allFiles, ...subFiles];
+        } else {
+          allFiles.push({
+            id: f.id,
+            name: f.name,
+            mimeType: f.mimeType,
+            type: f.mimeType.startsWith('video/') ? 'video' : 'image',
+            directUrl: `https://drive.google.com/uc?export=view&id=${f.id}`,
+            previewUrl: `https://drive.google.com/file/d/${f.id}/preview`,
+            driveLink: f.webViewLink
+          });
+        }
+      }
+      return allFiles;
+    }
+
+    const fotosData = {};
+    const videosData = {};
 
     if (fotoFolder) {
       const cats = await listSubfolders(fotoFolder.id);
-      for (const c of cats) result.fotos[c.name] = await listFiles(c.id);
+      for (const c of cats) {
+        fotosData[c.name] = await listFiles(c.id);
+      }
     }
     if (videoFolder) {
       const cats = await listSubfolders(videoFolder.id);
-      for (const c of cats) result.videos[c.name] = await listFiles(c.id);
+      for (const c of cats) {
+        videosData[c.name] = await listFiles(c.id);
+      }
     }
-    return res.status(200).json({ success: true, ...result });
-  } catch (e) { return res.status(500).json({ error: e.message }); }
+
+    return res.status(200).json({ success: true, fotos: fotosData, videos: videosData });
+  } catch (e) {
+    return res.status(500).json({ error: e.message });
+  }
 }
