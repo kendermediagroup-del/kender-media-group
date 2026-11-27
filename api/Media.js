@@ -39,3 +39,14 @@ export default async function handler(req,res){
     return res.status(200).json({success:true,fotos,videos});
   }catch(e){ return res.status(500).json({success:false,error:e.message}); }
 }
+allFiles.push({
+  id: f.id,
+  name: f.name,
+  mimeType: f.mimeType,
+  type: f.mimeType.startsWith('video/') ? 'video' : 'image',
+  directUrl: `https://drive.google.com/uc?export=view&id=${f.id}`,
+  previewUrl: `https://drive.google.com/file/d/${f.id}/preview`,
+  driveLink: f.webViewLink,
+  // ← AGREGAR ESTO:
+  thumb: `https://drive.google.com/thumbnail?id=${f.id}&sz=w1200`
+});
