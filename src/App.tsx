@@ -177,6 +177,13 @@ export default function App() {
   const cotizarCategoria = (cat: string, tipo: string) => {
     setFormData({ ...formData, categoria: `${tipo.toUpperCase()} - ${cat}`, tipo: cat });
     document.getElementById("cotizacion")?.scrollIntoView({ behavior: "smooth" });
+
+    const [driveData, setDriveData] = useState({ fotos: {}, videos: {} });
+useEffect(() => {
+  fetch('/api/media').then(r => r.json()).then(d => {
+    if (d.success) setDriveData({ fotos: d.fotos, videos: d.videos });
+  }).catch(()=>{});
+}, []);
   };
 
   return (
