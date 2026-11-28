@@ -48,7 +48,7 @@ export default function App(){
     </div>
   </section>
   <section style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(180px,1fr))',gap:12,padding:'28px 5vw',background:'#0f0d0b',borderBottom:'1px solid #2a211a'}}>
-    {[['+9',lang==='es'?'Años de experiencia':'Years of experience'],['+250',lang==='es'?'Proyectos entregados':'Projects delivered'],['+100',lang==='es'?'Empresas confían':'Companies trust us'],[RNC,lang==='es'?'Empresa registrada':'Registered company']].map(s=><div key={s[0]} style={{textAlign:'center'}}><div style={{fontSize:30,fontWeight:900,color:bronze}}>{s[0]}</div><div style={{color:'#bbb',fontSize:13}}>{s[1]}</div></div>)}
+    {[['+9',lang==='es'?'Años de experiencia':'Years of experience'],['+250',lang==='es'?'Proyectos entregados':'Projects delivered'],['+100',lang==='es'?'Empresas confían':'Companies trust us']].map(s=><div key={s[0]} style={{textAlign:'center'}}><div style={{fontSize:30,fontWeight:900,color:bronze}}>{s[0]}</div><div style={{color:'#bbb',fontSize:13}}>{s[1]}</div></div>)}
   </section>
   <section id="Portafolio" style={{padding:'56px 5vw'}}>
     <p style={{color:bronze,letterSpacing:3,fontSize:12,fontWeight:800}}>PORTAFOLIO • DRIVE EN VIVO</p>
