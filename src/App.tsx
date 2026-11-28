@@ -98,6 +98,30 @@ export default function App(){
     <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:14}}>{heroPhotos.slice(0,4).map((m,i)=><img key={m.id+i} src={m.thumb} style={{width:'100%',height:i%2===0?280:220,objectFit:'cover',objectPosition:'top',borderRadius:14}} />)}</div>
   </section>
   <section id="Reseñas" className="kmg-section" style={{padding:'56px 5vw'}}><h2 style={{textAlign:'center',fontSize:32}}>{t.reviewsTitle}</h2><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(230px,1fr))',gap:14,marginTop:24}}>{REVIEWS.map(r=><div key={r.n} style={{background:'#151210',padding:20,borderRadius:16,border:'1px solid #2a211a'}}><div style={{color:bronze,fontSize:18}}>★★★★★</div><p style={{color:'#ddd',fontSize:14,lineHeight:1.6}}>{r.t}</p><b>{r.n}</b></div>)}</div></section>
+  {/* PASO 3 - SEO / GEO - PREGUNTAS FRECUENTES VISIBLES */}
+  <section id="Preguntas" style={{padding:'56px 5vw',background:'#0f0d0b',borderTop:'1px solid #2a211a'}}>
+    <p style={{color:bronze,letterSpacing:3,fontSize:12,fontWeight:800}}>PREGUNTAS FRECUENTES</p>
+    <h2 style={{fontSize:'clamp(28px,4vw,38px)',margin:'8px 0 8px'}}>{lang==='es'?'Preguntas frecuentes sobre Kender Media Group':'Frequently asked questions about Kender Media Group'}</h2>
+    <p style={{color:'#aaa',maxWidth:700,lineHeight:1.6}}>{lang==='es'?'Respuestas directas sobre nuestros servicios de fotografía y video en Santo Domingo Este, República Dominicana.':'Direct answers about our photography and video services in Santo Domingo Este, Dominican Republic.'}</p>
+    <div style={{display:'grid',gap:14,marginTop:24,maxWidth:900}}>
+      <div style={{background:'#151210',padding:20,borderRadius:16,border:'1px solid #2a211a'}}>
+        <h3 style={{margin:'0 0 8px',fontSize:18}}>{lang==='es'?'¿Qué servicios ofrece Kender Media Group?':'What services does Kender Media Group offer?'}</h3>
+        <p style={{color:'#ccc',lineHeight:1.7,margin:0}}>{lang==='es'?'Kender Media Group ofrece fotografía y video corporativo, de marcas y eventos sociales en Santo Domingo Este, República Dominicana: eventos corporativos, bodas, quinceañeras, cumpleaños, retratos de estudio y exterior, y contenido para constructoras e inmobiliaria.':'Kender Media Group offers corporate, brand and social event photography and video in Santo Domingo Este, Dominican Republic: corporate events, weddings, quinceañeras, birthdays, studio and outdoor portraits, and content for construction and real estate.'}</p>
+      </div>
+      <div style={{background:'#151210',padding:20,borderRadius:16,border:'1px solid #2a211a'}}>
+        <h3 style={{margin:'0 0 8px',fontSize:18}}>{lang==='es'?'¿Dónde está ubicado Kender Media Group?':'Where is Kender Media Group located?'}</h3>
+        <p style={{color:'#ccc',lineHeight:1.7,margin:0}}>{lang==='es'?'Kender Media Group está en Santo Domingo Este, República Dominicana, y cubre Santo Domingo, Distrito Nacional y todo el país.':'Kender Media Group is based in Santo Domingo Este, Dominican Republic, and covers Santo Domingo, Distrito Nacional and the whole country.'}</p>
+      </div>
+      <div style={{background:'#151210',padding:20,borderRadius:16,border:'1px solid #2a211a'}}>
+        <h3 style={{margin:'0 0 8px',fontSize:18}}>{lang==='es'?'¿Cómo cotizo un proyecto con Kender Media Group?':'How do I get a quote with Kender Media Group?'}</h3>
+        <p style={{color:'#ccc',lineHeight:1.7,margin:0}}>{lang==='es'?'Puedes cotizar por WhatsApp al 849-253-5700 o por email a kendermediagroup@gmail.com. En la web, el botón Cotizar te permite elegir la categoría de tu proyecto.':'You can get a quote via WhatsApp at 849-253-5700 or by email at kendermediagroup@gmail.com. On the website, the Quote button lets you choose your project category.'}</p>
+      </div>
+      <div style={{background:'#151210',padding:20,borderRadius:16,border:'1px solid #2a211a'}}>
+        <h3 style={{margin:'0 0 8px',fontSize:18}}>{lang==='es'?'¿Kender Media Group es una empresa registrada?':'Is Kender Media Group a registered company?'}</h3>
+        <p style={{color:'#ccc',lineHeight:1.7,margin:0}}>{lang==='es'?'Sí. Kender Media Group es una empresa registrada en República Dominicana con RNC 1-33-82221-2, con más de 9 años de experiencia y más de 250 proyectos entregados.':'Yes. Kender Media Group is a registered company in the Dominican Republic with RNC 1-33-82221-2, with more than 9 years of experience and more than 250 projects delivered.'}</p>
+      </div>
+    </div>
+  </section>
   <section id="Cotizar" className="kmg-section" style={{padding:'56px 5vw',background:'#12100d'}}>
     <h2 style={{textAlign:'center',fontSize:32}}>{t.contactTitle}</h2><p style={{textAlign:'center',color:'#aaa'}}>{t.rnc}: {RNC} • kendermediagroup@gmail.com • WhatsApp 849-253-5700 • @kendermediagroup</p>
     <div style={{maxWidth:580,margin:'24px auto',display:'grid',gap:12}}>
